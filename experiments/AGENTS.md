@@ -10,6 +10,7 @@ All experiment code. Shared code is in `common/`; each experiment is an `NNNN-na
 - `common/metrics.py` metrics, with edge case rules defined once — not built yet
 - `common/stats.py` statistical tests, each tested on a toy case with a known answer — not built yet
 - `NNNN-name/config.toml` one config per experiment
+- `0000-data-audit/audit.py`, `check_audit.py` E0 audit of `train.csv` (spec 0002)
 
 ## Inside an experiment folder
 | File | Job |

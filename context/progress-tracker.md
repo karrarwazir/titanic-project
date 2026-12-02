@@ -13,11 +13,14 @@ Updated in the same commit as the work. Dated lines. Record run ids, and record 
 
 - 2026-12-02 Milestone 5: spec 0002 (data audit, E0) written and accepted (`docs/specs/0002-data-audit/`; decisions D1 to D5 and spec text). Researcher downloaded the three Kaggle files on 2026-12-02; AI moved them unchanged from `data/` to `data/raw/titanic/` (git ignores them) and recorded the sha256 of `train.csv` (`Get-FileHash`), file sizes and header in `data/DATA.md`. Not done: licence, citation and data dictionary rows of `DATA.md` (automatic read of the Kaggle pages returned only the page title). No code, no runs, no survival figures looked at.
 
+- 2026-12-02 Milestone 6 (branch `feat/0002-data-audit`): `/develop`, `/check verify`, `/test` on spec 0002. Kaggle rules text pasted by the researcher and recorded in `data/DATA.md` (licence: competition use and academic, non-commercial use only; no redistribution). E0 built: `config.toml`, `audit.py`, `check_audit.py`, `tests/test_data_audit.py`. Fast gates: `pytest -q` 39 passed, `ruff check .` passed; every `verify.md` keyword passes. Data dictionary pasted and recorded in `DATA.md`; `[allowed_codes]` filled (Survived, Pclass, Embarked from the dictionary; Sex = male, female is the researcher's decision because the dictionary gives no key). Real audit run by the researcher: run `20261202-161436-78235634`, status ok, 8 of 8 checks passed, `check_audit.py` OK. That run was on an uncommitted tree (`dirty: true`), so a clean rerun after this commit is still to do. Audit counts (no outcome figures): 891 rows; missing Age 177, Cabin 687, Embarked 2; 681 distinct tickets, 134 shared, 344 passengers on shared tickets, largest group 7. No survival figures looked at.
+
 ## In progress
 - Nothing.
 
 ## Next
-- Milestone 6: `/develop` spec 0002 (brief §12, row 6). New chat. First step: the researcher pastes the Kaggle rules text and data dictionary so `DATA.md` and the allowed codes in `config.toml` can be checked.
+- Researcher reruns the audit on the committed code (clean tree) and records its run id; pushes `feat/0002-data-audit` and opens the PR.
+- Milestone 7 (brief §12): new chat. Spec 0003 (split) uses the ticket counts above.
 
 ## Test set openings
 None. Data downloaded 2026-12-02; no split and no model exist, so no test number exists.

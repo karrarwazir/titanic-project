@@ -65,3 +65,17 @@ One dated entry per milestone: what was built, the new ideas, and one question t
 - **Leakage through shared tickets**: a family on one `Ticket` mostly shared one fate. If the mother is in training and the daughter in testing, the model partly knows the answer. E0 counts shared tickets so the split (spec 0003) can stop this.
 
 **Question to try.** The header shows a column called `Survived`, but not what 1 means. If the documentation said 1 = died and we assumed 1 = survived, would the models still run? Which of our conclusions would be wrong?
+
+## 2026-12-02 Milestone 6: the data audit script (E0)
+
+**What was built.** `experiments/0000-data-audit/`: a config, the audit script, a check script, and 30 tests on six made-up passengers. The Kaggle rules and data dictionary are recorded in `data/DATA.md`. You ran the audit on the real `train.csv`: 8 of 8 checks passed. It found 134 tickets shared by 344 passengers (largest group 7), which is why the split must keep ticket groups together.
+
+**New ideas.**
+- **Read everything as text first**: `pandas` guesses types. It would read ticket `113803` as a number and `Survived` as `0.0`/`1.0` once a cell is empty. Reading as text means the audit sees exactly what is in the file.
+- **Fail loudly, not quietly**: an empty `[allowed_codes]` makes the audit exit 1 instead of skipping the check. A skipped check looks the same as a passed one, and that is how wrong data gets through.
+- **Tests with made-up data**: six fake passengers with known answers (tickets A, A, B, C, C, C give largest group 3). If the code says 3, it counts correctly; the real file is never needed, and no Kaggle row is copied (rule 7.B).
+- **Exit codes**: 0 means "all good", 1 means "stop". A later script or CI can read this number without reading the text.
+- **Dirty runs**: a run made before the code is committed records `dirty: true`. Its number cannot be traced to exact code, so official runs come after the commit.
+- **Licence**: "academic, non-commercial use only" allows this study, but not republishing the CSV.
+
+**Question to try.** `audit.py` counts tickets as exact strings, so `"PC 17599"` and `"PC17599"` would be two tickets. If two people in one family had their ticket typed in these two ways, what would happen to the leakage protection in the split (spec 0003)?

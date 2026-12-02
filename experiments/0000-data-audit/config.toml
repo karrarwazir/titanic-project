@@ -1,0 +1,27 @@
+# E0 data audit (spec 0002). Every setting lives here. Facts are copied from data/DATA.md;
+# a test (AC-9) fails if the hash or column list here stops matching DATA.md.
+
+seed = 42
+data_path = "data/raw/titanic/train.csv"
+out_dir = "results/0000-data-audit"
+
+# From DATA.md (PowerShell Get-FileHash, 2026-12-02). Compared case-insensitively.
+expected_sha256 = "7D118FEF8B6CCF7F81111877BC388536F7B1E498A655E3D649D19AAA010E9F6F"
+
+# From DATA.md (wc -l gave 891 data lines plus the header). The audit confirms it.
+expected_rows = 891
+
+# From DATA.md, order checked against the file header.
+expected_columns = ["PassengerId", "Survived", "Pclass", "Name", "Sex", "Age",
+                    "SibSp", "Parch", "Ticket", "Fare", "Cabin", "Embarked"]
+
+# Columns whose code check allows empty cells (spec 0002, AC-5).
+codes_missing_allowed = ["Embarked"]
+
+# Allowed codes, copied from the Kaggle data dictionary recorded in DATA.md (2026-12-02).
+[allowed_codes]
+Survived = [0, 1]               # 0 = No, 1 = Yes
+Pclass = [1, 2, 3]              # 1st, 2nd, 3rd class
+Embarked = ["C", "Q", "S"]      # Cherbourg, Queenstown, Southampton
+Sex = ["male", "female"]        # NOT from the dictionary (it gives none): researcher's
+                                # decision 2026-12-02, recorded in DATA.md; the audit tests it
