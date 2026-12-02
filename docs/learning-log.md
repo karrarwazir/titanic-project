@@ -27,3 +27,16 @@ One dated entry per milestone: what was built, the new ideas, and one question t
 - **Held out test set**: Kaggle's `test.csv` has no `Survived` column, so it cannot score anything. We hold back part of `train.csv` and open it only once, at the end.
 
 **Question to try.** Suppose 62% of passengers in `train.csv` died. What accuracy does the majority baseline get? Why does that make 62% accuracy a bad result for logistic regression, even though it sounds fine?
+
+## 2026-12-02 Milestone 3: audit and scope
+
+**What was built.** No code. The audit filled three gaps in the rule files, and the scope (`docs/scope/titanic/scope.md`) lists all 10 features, each with its phase, its status and a "Done when" line.
+
+**New ideas.**
+- **Audit**: a check that every folder has the rules the AI needs. It only fills gaps; it never rewrites agreed text. Example: `writing/AGENTS.md` still said "British / American, ask", though you had already chosen British English.
+- **Scope**: a coarse plan of features in build order. It is "living": it changes as features ship, and it is never a promise of results.
+- **Tracer bullet**: the thinnest version of the whole pipeline, working end to end. Ours uses the majority baseline, because we know in advance what it must score (the share of passengers who died), so a wrong number exposes a broken pipe.
+- **Claim feature**: a feature that produces a number or sentence in the report (for example the split, or the random forest). It gets an extra review by a different model, because an examiner will read its output.
+- **Decision owed**: a choice nobody has made yet. Code must not quietly make it. Example: the tracer bullet has no spec yet, so `/develop` must stop until one is agreed.
+
+**Question to try.** The tracer bullet scores the development folds only, not the test set. Look at features 8 and 7 in the scope. Why would scoring the test set this early harm the study, even for a "stupid" model?

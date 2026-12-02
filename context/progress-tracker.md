@@ -7,11 +7,14 @@ Updated in the same commit as the work. Dated lines. Record run ids, and record 
 - 2026-12-02 Researcher's own rules added to `AGENTS.md`: one milestone per chat, key points in a box, explain the ML behind every step.
 - 2026-12-02 Milestone 2: interview done. `context/project-overview.md` filled (RQ1, RQ2, optional RQ3; Kaggle `train.csv` only; ticket group split planned; no deadline; no supervisor; Markdown, author-year, British English). `AGENTS.md` blanks, field rules and learning mode rules filled. No data, no code, no runs.
 
+- 2026-12-02 Milestone 1 and 2 work committed (`cb655b3`).
+- 2026-12-02 Milestone 3: `/audit` and `/scope`. Audit filled gaps only: E1 to E5 rows in `experiments/AGENTS.md`, format and spelling blanks in `writing/AGENTS.md`. Scope written to `docs/scope/titanic/scope.md` (10 features). Tracer bullet (feature 4) marked `needs a decision`: it has no spec step in brief §12. No data, no code, no runs.
+
 ## In progress
-- Milestone 1 setup commands and first commit: not yet done (git has no commits as of 2026-12-02). Do before committing milestone 2.
+- Nothing.
 
 ## Next
-- Milestone 3: `/audit`, then `/scope` (brief §12, row 3).
+- Milestone 4: ADR 0001 for the environment (brief §12, row 4). New chat.
 
 ## Test set openings
 None. No data exists yet, so no test number exists.

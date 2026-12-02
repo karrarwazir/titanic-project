@@ -40,3 +40,8 @@ Experiments import from `common/`, never from each other. A later experiment run
 | E number | Label | Folder |
 |---|---|---|
 | E0 | Data audit | `0000-data-audit` |
+| E1 | Split (made once) | `0001-split` |
+| E2 | Majority baseline and logistic regression | `0002-baselines` |
+| E3 | Random forest | `0003-random-forest` |
+| E4 | Analysis: paired statistics and tables | `0004-analysis` |
+| E5 | Optional: RQ3 split comparison | `0005-split-leakage` |
