@@ -6,4 +6,6 @@ What exists in the repo right now, in plain words. Updated in the same commit as
 - Project overview and study rules filled in (milestone 2): research questions, data choice, field rules, learning mode. Documents only.
 - Audit and scope (milestone 3): every folder's rules are complete, and `docs/scope/titanic/scope.md` holds the plan of 10 features, in build order. Documents only.
 - Environment (milestone 4, ADR 0001): uv with a committed `uv.lock`, Python 3.12 pinned in `.python-version`, and `pandas`, `numpy`, `scikit-learn`, `scipy`, `statsmodels` installed. Fast gates pass.
-- No data, no experiments, no models yet.
+- Data (milestone 5): Kaggle `train.csv`, `test.csv` and `gender_submission.csv` in `data/raw/titanic/` (not in git), sha256 of `train.csv` recorded in `data/DATA.md`. Licence and data dictionary still to record.
+- Data audit spec (milestone 5): `docs/specs/0002-data-audit/` says what the E0 audit script must check (13 acceptance criteria). Accepted, not yet built.
+- No experiments, no models yet.

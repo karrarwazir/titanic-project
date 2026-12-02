@@ -15,7 +15,7 @@ Living plan. Written in milestone 3 (2026-12-02) from `titanic-project-brief.md`
 | # | Feature | Phase | Claim feature? | Status | Milestones (brief §12) |
 |---|---|---|---|---|---|
 | 1 | Environment and tooling (ADR 0001) | Foundations | no | done | 4 |
-| 2 | Data audit (E0) | Foundations | no | needs a decision | 5, 6 |
+| 2 | Data audit (E0) | Foundations | no | in-progress | 5, 6 |
 | 3 | Split by ticket group, made once (E1) | Foundations | yes | needs a decision | 7, 8 |
 | 4 | Tracer bullet: majority baseline, end to end to one Markdown table | Slice 1 | no | needs a decision | 9 |
 | 5 | Logistic regression (E2) | Slice 2 | yes | needs a decision | 10, 12 |
@@ -25,7 +25,7 @@ Living plan. Written in milestone 3 (2026-12-02) from `titanic-project-brief.md`
 | 9 | Short write-up in `writing/` | Slice 4 | yes | todo | 16 |
 | 10 | Optional: RQ3 split leakage study (E5) | Deferred | yes | todo | not planned |
 
-Counts: 10 features · 0 done · 0 in progress · 6 need a decision · 4 todo.
+Counts: 10 features · 1 done · 1 in progress · 4 need a decision · 4 todo.
 
 ## 1. Environment and tooling (ADR 0001)
 
@@ -44,7 +44,7 @@ Download Kaggle `train.csv` by hand, record source, licence and sha256 in `data/
 
 Done when: the audit script prints the rows, columns, missing values, shared `Ticket` count and hash, and fails (exit 1) if the columns differ from `DATA.md`.
 
-- [ ] Design it: spec 0002 (`/architect`; seeds in brief §11)
+- [x] Design it: spec 0002 accepted 2026-12-02 (`docs/specs/0002-data-audit/`)
 - [ ] Build it: `/develop 0002` in `experiments/0000-data-audit/`
 - [ ] Verify it: `/check verify 0002` (real data run printed for the researcher)
 - [ ] Test it: `/test`

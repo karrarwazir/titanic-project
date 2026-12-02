@@ -52,3 +52,16 @@ One dated entry per milestone: what was built, the new ideas, and one question t
 - **Fast gates**: quick checks (`pytest -q`, `ruff check .`) run after every change. If they fail, stop before building anything on top.
 
 **Question to try.** Open `uv.lock` and find the `scikit-learn` entry. Which packages does it list under `dependencies`? Then think about this: your random forest scores 0.80 today, and someone reruns it next year after `uv lock --upgrade`. Why might they get 0.79, even with the same seed?
+
+## 2026-12-02 Milestone 5: data download and the E0 spec
+
+**What was built.** No code. You downloaded the Kaggle files to `data/raw/titanic/` (git ignores them), the sha256 of `train.csv` went into `data/DATA.md`, and spec 0002 (`docs/specs/0002-data-audit/`) now says what the data audit must check, in 13 acceptance criteria. The licence and the data dictionary are not recorded yet.
+
+**New ideas.**
+- **Hash**: a 64 character fingerprint of a file's exact bytes. Ours starts `7D118FEF`. Change one `Age` from `22` to `23` and the fingerprint changes completely, so every later number can be tied to this exact file.
+- **Data audit**: checking the data is what you think it is before any model sees it. Models never complain: a `Sex` column holding `male`, `Male` and `female` would quietly become three groups.
+- **Acceptance criterion**: a promise you can test. "The data is fine" is not one; "a file where `Survived` is 2 exits with code 1" is.
+- **Staying blind to the outcome**: E0 never counts survivors. Looking at outcome patterns before the analysis plan is frozen can steer later choices without you noticing.
+- **Leakage through shared tickets**: a family on one `Ticket` mostly shared one fate. If the mother is in training and the daughter in testing, the model partly knows the answer. E0 counts shared tickets so the split (spec 0003) can stop this.
+
+**Question to try.** The header shows a column called `Survived`, but not what 1 means. If the documentation said 1 = died and we assumed 1 = survived, would the models still run? Which of our conclusions would be wrong?
