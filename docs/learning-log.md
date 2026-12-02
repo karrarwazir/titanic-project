@@ -40,3 +40,15 @@ One dated entry per milestone: what was built, the new ideas, and one question t
 - **Decision owed**: a choice nobody has made yet. Code must not quietly make it. Example: the tracer bullet has no spec yet, so `/develop` must stop until one is agreed.
 
 **Question to try.** The tracer bullet scores the development folds only, not the test set. Look at features 8 and 7 in the scope. Why would scoring the test set this early harm the study, even for a "stupid" model?
+
+## 2026-12-02 Milestone 4: the environment (ADR 0001)
+
+**What was built.** ADR 0001, the first decision record. You ran `uv python pin 3.12` and `uv add`, which installed `pandas`, `numpy`, `scikit-learn`, `scipy` and `statsmodels`, and wrote their exact versions to `uv.lock`. The tests and lint still pass.
+
+**New ideas.**
+- **ADR (architecture decision record)**: one short file per big choice, listing the options and the reason for the one chosen. Next month, "why not conda?" has a written answer.
+- **Lock file**: a list of the exact version of every package (for example `scikit-learn==1.9.1`). In ML, a library update can change a default and so change a score. With the lock file, the same code gives the same number.
+- **Direct and indirect dependencies**: you asked for 5 packages, but 16 were installed. For example, `statsmodels` needs `patsy`, and `scikit-learn` needs `joblib`. The lock file pins those too.
+- **Fast gates**: quick checks (`pytest -q`, `ruff check .`) run after every change. If they fail, stop before building anything on top.
+
+**Question to try.** Open `uv.lock` and find the `scikit-learn` entry. Which packages does it list under `dependencies`? Then think about this: your random forest scores 0.80 today, and someone reruns it next year after `uv lock --upgrade`. Why might they get 0.79, even with the same seed?

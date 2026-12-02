@@ -14,7 +14,7 @@ Living plan. Written in milestone 3 (2026-12-02) from `titanic-project-brief.md`
 
 | # | Feature | Phase | Claim feature? | Status | Milestones (brief §12) |
 |---|---|---|---|---|---|
-| 1 | Environment and tooling (ADR 0001) | Foundations | no | todo | 4 |
+| 1 | Environment and tooling (ADR 0001) | Foundations | no | done | 4 |
 | 2 | Data audit (E0) | Foundations | no | needs a decision | 5, 6 |
 | 3 | Split by ticket group, made once (E1) | Foundations | yes | needs a decision | 7, 8 |
 | 4 | Tracer bullet: majority baseline, end to end to one Markdown table | Slice 1 | no | needs a decision | 9 |
@@ -33,10 +33,10 @@ Pin Python 3.11+, `pandas`, `numpy`, `scikit-learn`, `scipy`, `statsmodels` with
 
 Done when: ADR 0001 is accepted, the researcher has run `uv add`, and `uv run pytest -q` and `uv run ruff check .` pass.
 
-- [ ] Design it: ADR 0001 in `docs/architecture/decisions/`
-- [ ] Build it: researcher runs the printed `uv add` command
-- [ ] Verify it: fast gates pass
-- [ ] Test it: existing tests still pass
+- [x] Design it: ADR 0001 in `docs/architecture/decisions/`
+- [x] Build it: researcher runs the printed `uv add` command
+- [x] Verify it: fast gates pass
+- [x] Test it: existing tests still pass
 
 ## 2. Data audit (E0)
 

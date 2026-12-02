@@ -4,7 +4,7 @@ A small, reproducible study of who survived the Titanic. It uses the 891 passeng
 
 ## Stack
 
-- **Language / runtime**: Python 3.11 or newer with `pandas`, `numpy`, `scikit-learn`, `scipy`, `statsmodels`; dev tools `pytest`, `ruff`. Planned here, decided in ADR 0001 (milestone 4); versions pinned in `uv.lock`
+- **Language / runtime**: Python 3.11 or newer with `pandas`, `numpy`, `scikit-learn`, `scipy`, `statsmodels`; dev tools `pytest`, `ruff`. Decided in ADR 0001 (milestone 4): Python pinned to 3.12 in `.python-version`; versions pinned in `uv.lock`
 - **Environment**: `uv` (`uv sync`, then `uv run <command>`)
 - **Writing**: Markdown; author-year citations (APA-like) from `writing/refs.bib`; British English
 - **Hardware**: HP ZBook Firefly 14 G8 laptop, Intel Core i5-1135G7 (4 cores), about 16 GB RAM, CPU only. Everything must fit this unless an ADR says otherwise.

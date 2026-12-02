@@ -3,7 +3,13 @@ name = "titanic-study"
 version = "0.1.0"
 requires-python = ">=3.11"
 # The stack is added in ADR 0001 (milestone 4) with `uv add`. Exact versions live in uv.lock.
-dependencies = []
+dependencies = [
+    "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "statsmodels>=0.15.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.5"]
