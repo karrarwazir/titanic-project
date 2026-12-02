@@ -1,0 +1,5 @@
+# Let git normalise line endings for text files
+* text=auto
+# Shell scripts and git hooks must keep Unix line endings, or they break on Windows
+.githooks/* text eol=lf
+*.sh text eol=lf

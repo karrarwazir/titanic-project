@@ -1,0 +1,32 @@
+# Python and tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Data: never in git (Kaggle terms). Folders kept with .gitkeep.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/**/*.csv
+# The one allowed CSV: passenger ids and fold numbers only, made once
+!data/splits/split.csv
+
+# Results and model files: written by scripts only
+results/*
+!results/.gitkeep
+*.pkl
+*.joblib
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

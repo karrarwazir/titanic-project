@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      # Action versions: check the latest releases when CI is first switched on
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      # switch to `uv sync --frozen` once uv.lock is committed
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest -m "not slow"

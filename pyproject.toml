@@ -1,0 +1,22 @@
+[project]
+name = "titanic-study"
+version = "0.1.0"
+requires-python = ">=3.11"
+# The stack is added in ADR 0001 (milestone 4) with `uv add`. Exact versions live in uv.lock.
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["experiments"]          # lets tests `import common`
+addopts = "-m 'not slow'"             # fast by default; the human runs: uv run pytest -m slow
+markers = ["slow: slow or real data test; the human runs it with -m slow"]
+
+[tool.ruff]
+line-length = 100
+src = ["experiments", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

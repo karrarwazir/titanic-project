@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Blocks secrets, data files, model files and large files; runs ruff on staged Python.
+# Enable once with: git config core.hooksPath .githooks
+set -u
+fail=0
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+while IFS= read -r f; do
+  case "$f" in
+    .env|*/.env|*.pem|*.key)
+      echo "BLOCKED secret file: $f"; fail=1 ;;
+    # The one allowed data file: passenger ids and fold numbers only
+    data/splits/split.csv) ;;
+    # Kaggle data and any other CSV under data/ or results/ (competition terms)
+    data/*.csv|results/*.csv)
+      echo "BLOCKED data file: $f"; fail=1 ;;
+    # Model files and arrays
+    *.pkl|*.joblib|*.npy|*.npz|*.pt|*.pth|*.ckpt|*.safetensors|*.h5|*.hdf5)
+      echo "BLOCKED model or array file: $f"; fail=1 ;;
+    data/raw/*|data/processed/*|results/*)
+      [ "$(basename "$f")" = ".gitkeep" ] || { echo "BLOCKED data or results file: $f"; fail=1; } ;;
+  esac
+  if [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 5000000 ]; then
+    echo "BLOCKED file over 5 MB: $f"; fail=1
+  fi
+done <<< "$staged"
+
+# Lint staged Python. ruff lives in the uv environment, so call it through uv.
+py=$(echo "$staged" | grep -E '\.py$' || true)
+if [ -n "$py" ]; then
+  if command -v uv >/dev/null 2>&1; then
+    echo "$py" | xargs uv run ruff check || fail=1
+  elif command -v ruff >/dev/null 2>&1; then
+    echo "$py" | xargs ruff check || fail=1
+  else
+    echo "WARNING: neither uv nor ruff found; lint skipped"
+  fi
+fi
+
+exit $fail
